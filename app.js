@@ -134,7 +134,7 @@ function renderHeader() {
   $('#cartSr').textContent = ', ' + plural(n, 'item');
   $('#utilWish').textContent = 'Wishlist (' + favs.length + ')';
   $('#utilHi').innerHTML = user
-    ? `Hi, <button class="link" data-open-account="profile">${esc(user.name)}</button>! <span class="muted">(demo profile)</span>`
+    ? `Hi, <button class="link" data-open-account="profile">${esc(user.name)}</button>!`
     : 'Hi! <button class="link" data-open-account="profile">Sign in</button> or <button class="link" data-open-account="profile">register</button> <span class="muted">(demo)</span>';
   $$('.nav [data-tag]').forEach(b => { if (b.dataset.tag !== 'all') { const on = b.dataset.tag === view.tag; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } });
 }
