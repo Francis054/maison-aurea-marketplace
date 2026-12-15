@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maison Aurea — a demo two-sided jewellery marketplace for men's and women's fine jewellery.">
+<meta name="theme-color" content="#ffffff">
+<title>Maison Aurea — Jewellery Marketplace (demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,12 16,29 4,12' fill='%230064D2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to products</a>
+
+<header class="header">
+  <h1 class="sr-only">Maison Aurea — men's and women's fine jewellery marketplace (demo)</h1>
+  <div class="util">
+    <div class="wrap util-row">
+      <p class="util-hi" id="utilHi">Hi! <button class="link" data-open-account="profile">Sign in</button> or <button class="link" data-open-account="profile">register</button> <span class="muted">(demo)</span></p>
+      <div class="util-links">
+        <button class="link-plain" data-tag="offers">Offers</button>
+        <button class="link-plain" data-open-chat>Help &amp; Contact</button>
+        <button class="link-plain" data-open-account="wish" id="utilWish">Wishlist</button>
+        <button class="link-plain" data-open-account="orders">My orders</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap header-main">
+    <a class="brand" href="#top" aria-label="Maison Aurea, back to top">
+      <span class="wordmark" aria-hidden="true"><span class="wm-r">Mai</span><span class="wm-b">son</span><span class="wm-y">Au</span><span class="wm-g">rea</span></span>
+      <small class="tagline">Fine jewellery for every story</small>
+    </a>
+
+    <form class="hsearch" id="hSearch" role="search" aria-label="Search the store">
+      <span class="hsearch-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <label class="sr-only" for="hq">Search for jewellery</label>
+      <input id="hq" type="search" placeholder="Search rings, chains, pearls…" autocomplete="off">
+      <label class="sr-only" for="hScope">Search in</label>
+      <select id="hScope">
+        <option value="all">All collections</option>
+        <option value="men">Men's</option>
+        <option value="women">Women's</option>
+      </select>
+      <button class="btn btn-primary hsearch-go" type="submit">Search</button>
+    </form>
+
+    <button class="cart-btn" id="cartBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cartDrawer">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="cart-label">Bag</span><span class="cart-count" id="cartCount" aria-hidden="true">0</span><span class="sr-only" id="cartSr">, 0 items</span>
+    </button>
+  </div>
+
+  <nav class="wrap nav" aria-label="Collections and filters">
+    <button class="nav-pill" data-nav="men">Men's Collection</button>
+    <button class="nav-pill" data-nav="women">Women's Collection</button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button class="nav-pill" data-tag="new" aria-pressed="false">New Arrivals</button>
+    <button class="nav-pill" data-tag="best" aria-pressed="false">Best Sellers</button>
+    <button class="nav-pill" data-tag="offers" aria-pressed="false">Offers</button>
+    <button class="nav-pill nav-all" data-tag="all">Show all</button>
+  </nav>
+</header>
+
+<section class="wrap promo" id="promo" aria-labelledby="promoTitle"></section>
+
+<main id="top" class="wrap market" data-active="men" tabindex="-1">
+  <div class="tabs-m" id="tabsM" role="tablist" aria-label="Collections">
+    <button role="tab" id="tab-men" data-side="men" aria-controls="side-men" aria-selected="true">Men</button>
+    <button role="tab" id="tab-women" data-side="women" aria-controls="side-women" aria-selected="false" tabindex="-1">Women</button>
+  </div>
+  <section class="side men" id="side-men" aria-labelledby="t-men"></section>
+  <div class="divider" aria-hidden="true"></div>
+  <section class="side women" id="side-women" aria-labelledby="t-women"></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p><strong>Demo storefront.</strong> Products, accounts, orders and chat replies are simulated in your browser only. No payment is ever taken.</p>
+    <p class="muted">© 2026 Maison Aurea · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<aside class="dock" aria-label="Quick controls">
+  <button class="fab fab-search" id="searchFab" aria-label="Search jewellery" aria-expanded="false" aria-controls="searchPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="fab fab-chat" id="chatFab" aria-label="Chat with the owner (demo)" aria-expanded="false" aria-controls="chatPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span aria-hidden="true">Chat with the owner</span></button>
+  <button class="fab fab-user" id="userFab" aria-label="My account" aria-expanded="false" aria-controls="userPop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</aside>
+
+<section class="pop pop-search" id="searchPop" hidden role="dialog" aria-labelledby="searchTitle">
+  <div class="pop-head">
+    <h2 class="sr-only" id="searchTitle">Search</h2>
+    <span class="pop-head-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input id="q" type="search" placeholder="Search men's &amp; women's jewellery…" aria-label="Search by product name" autocomplete="off">
+    <button class="link" id="qClear" type="button">Clear</button>
+    <button class="x" data-closepop aria-label="Close search">×</button>
+  </div>
+  <div class="pop-body" id="qBody" aria-live="polite"></div>
+</section>
+
+<section class="pop pop-chat" id="chatPop" hidden role="dialog" aria-labelledby="chatTitle">
+  <div class="pop-head pop-head-brand">
+    <div><h2 id="chatTitle">Owner chat</h2><small>Demo assistant · automated replies</small></div>
+    <button class="x" data-closepop aria-label="Minimise chat">–</button>
+  </div>
+  <p class="demo-banner">Demo mode: nothing you type here is sent to the store owner.</p>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages"></div>
+  <div class="quick" id="chatQuick" role="group" aria-label="Suggested questions"></div>
+  <form id="chatForm" class="chat-form">
+    <input id="chatIn" placeholder="Ask about prices, delivery, custom pieces…" aria-label="Message" autocomplete="off">
+    <button class="btn btn-primary">Send</button>
+  </form>
+</section>
+
+<section class="pop pop-user" id="userPop" hidden role="dialog" aria-label="My account"></section>
+
+<div class="drawer" id="cartDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="bagTitle"></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="modal" id="qv" hidden role="dialog" aria-modal="true" aria-labelledby="qvTitle"></div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
